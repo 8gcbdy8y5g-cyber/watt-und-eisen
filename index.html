@@ -857,6 +857,10 @@ body.stacked .tabsep { margin-top: 36px; }
 #tab-kraft .ptile.isnew{border:1px dashed var(--bline);background:transparent;justify-content:center;align-items:center;text-align:center}
 #tab-kraft .ptile.isnew b{color:var(--accent)}
 #tab-kraft .pickview{display:flex;flex-direction:column;gap:14px}
+#tab-kraft .pickimgs{display:grid;max-width:720px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+#tab-kraft .pickimg{position:relative;margin:0}
+#tab-kraft .pickimg img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#ECE9E4}
+#tab-kraft .pickimg figcaption{position:absolute;left:8px;top:8px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);font-size:12px;font-weight:600}
 #tab-kraft .pickback{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 12px 0 6px;border-radius:999px;background:var(--well);color:var(--accent);font-size:14px;font-weight:600}
 #tab-kraft .pickback:hover{background:var(--fill)}
 #tab-kraft .pickback:focus-visible{outline:3px solid var(--ring);outline-offset:1px}
@@ -3642,6 +3646,20 @@ body.stacked #tab-kraft { padding-block: 0; }
 
   /* Übung auswählen: kein automatisches Aufklappen, das Satzmenü öffnet erst nach einem Tipp auf eine Übung */
   var BACK_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  /* Start- und Endbild je Übung (aus Kraft-Fix), Dateien in uebungen/ */
+  var EXIMG = {"bankdrücken mit langhantel": "r8", "kniebeuge mit langhantel": "r9", "kreuzheben vom boden": "r10", "knie strecken gegen loopband am rack": "r11", "umgekehrtes rudern an der langhantel": "r12", "hüftbrücke mit langhantel (hip thrust)": "r13", "pallof press mit band am pfosten": "r14", "bulgarischer split squat an der bank": "r15", "liegestütz an der langhantel": "r16", "wadenheben einbeinig auf der hantelscheibe": "r17", "copenhagen plank an der bank": "r18", "seitheben mit kettlebells": "g15", "schulterdrücken einarmig mit kettlebell": "g16", "kniebeuge mit kettlebell vor der brust": "g17", "standwaage mit kettlebell": "g18", "kreuzheben mit kettlebell": "g19", "kettlebell-swing": "g20", "koffertragen mit kettlebell": "g21", "ausfallschritt rückwärts mit kettlebell": "g22", "halo mit kettlebell": "g23", "stehen auf dem balance board": "g24", "rotationswurf mit dem medizinball": "g25", "trx-ausfallschritt rückwärts": "k13", "trx-y-heben": "k14", "ball vorrollen im fersensitz": "k16", "pezziball an der wand hochrollen": "k17", "bauchlage über dem pezziball: y, t, w": "k18", "liegestütz mit füßen auf dem pezziball": "k19", "rollout im kniestand über dem pezziball": "k20", "beinstrecker beidbeinig": "b1", "beinstrecker einbeinig": "b2", "beinstrecker 90–45°": "b3", "beinstrecker exzentrisch": "b1", "beinstrecker langsam und schwer": "b1", "rudern breit am upper back": "u2", "latzug": "z1", "latzug: schulterblätter nach unten": "z2", "m3i rad, nur beine": "c1", "m3i rad mit armen": "c2", "m5i strider mit armen": "c3"};
+  var EXIMG_NOEND = ['c3'];
+  function exImgs(name){
+    var id = EXIMG[String(name).trim().toLowerCase()]; if(!id) return null;
+    var f = el('div','pickimgs');
+    [['start','Start'],['ende','Ende']].forEach(function(p){
+      if(p[0] === 'ende' && EXIMG_NOEND.indexOf(id) > -1) return;
+      var fig = el('figure','pickimg'), im = document.createElement('img');
+      im.src = 'uebungen/' + id + '-' + p[0] + '.webp'; im.alt = name + ', ' + p[1]; im.loading = 'lazy'; im.decoding = 'async'; im.width = 640; im.height = 360;
+      fig.appendChild(im); fig.appendChild(el('figcaption', null, p[1])); f.appendChild(fig);
+    });
+    return f;
+  }
   function backBtn(label, fn){ var b = el('button','pickback'); b.type = 'button'; b.innerHTML = BACK_SVG + '<span></span>'; b.lastChild.textContent = label; b.addEventListener('click', fn); return b; }
   function renderPick(list){
     var box = $('pick'), fp = $('formPanel');
@@ -3663,6 +3681,7 @@ body.stacked #tab-kraft { padding-block: 0; }
       var v = el('div','pwrap pickview');
       v.appendChild(backBtn('Alle Übungen', function(){ navPick(function(){ pickOpen = null; }, 'kback'); }));
       v.appendChild(el('h3','pickname', r.isNew ? 'Neue Übung' : r.name));
+      if(!r.isNew){ var exi = exImgs(r.name); if(exi) v.appendChild(exi); }
       if(r.isPreset) v.appendChild(el('p','pickmeta','Noch nicht eingetragen.'));
       else if(!r.isNew){ var last = r.o.rows[r.o.rows.length-1]; v.appendChild(el('p','pickmeta','Zuletzt ' + fShort(last.date) + ': ' + fmtSets(last.sets) + (done[r.key] ? ' · heute schon ' + done[r.key] + (done[r.key] === 1 ? ' Satz' : ' Sätze') : ''))); }
       v.appendChild(fp); fp.hidden = false;
