@@ -3002,7 +3002,8 @@ body.stacked #tab-kraft { padding-block: 0; }
 
   /* Feste Übungen, die in der Auswahl stehen, auch wenn sie noch nie eingetragen wurden */
   var PRESETS = ['Bankdrücken mit Langhantel', 'Bankdrücken mit Kurzhantel', 'Rudern am Kabelzug', 'Klimmzüge', 'Planks', 'Crunches am Total Gym', 'Beinheben an der Sprossenwand', 'Beinpresse', 'Ausfallschritt mit Kurzhantel', 'Kreuzheben mit Langhantel',
-    'Kniebeuge mit Langhantel', 'Kreuzheben vom Boden', 'Knie strecken gegen Loopband am Rack', 'Umgekehrtes Rudern an der Langhantel', 'Hüftbrücke mit Langhantel (Hip Thrust)', 'Pallof Press mit Band am Pfosten', 'Bulgarischer Split Squat an der Bank', 'Liegestütz an der Langhantel', 'Wadenheben einbeinig auf der Hantelscheibe', 'Copenhagen Plank an der Bank', 'Seitheben mit Kettlebells', 'Schulterdrücken einarmig mit Kettlebell', 'Kniebeuge mit Kettlebell vor der Brust', 'Standwaage mit Kettlebell', 'Kreuzheben mit Kettlebell', 'Kettlebell-Swing', 'Koffertragen mit Kettlebell', 'Ausfallschritt rückwärts mit Kettlebell', 'Halo mit Kettlebell', 'Stehen auf dem Balance Board', 'Rotationswurf mit dem Medizinball', 'TRX-Ausfallschritt rückwärts', 'TRX-Y-Heben', 'Ball vorrollen im Fersensitz', 'Pezziball an der Wand hochrollen', 'Bauchlage über dem Pezziball: Y, T, W', 'Liegestütz mit Füßen auf dem Pezziball', 'Rollout im Kniestand über dem Pezziball'];
+    'Kniebeuge mit Langhantel', 'Kreuzheben vom Boden', 'Knie strecken gegen Loopband am Rack', 'Umgekehrtes Rudern an der Langhantel', 'Hüftbrücke mit Langhantel (Hip Thrust)', 'Pallof Press mit Band am Pfosten', 'Bulgarischer Split Squat an der Bank', 'Liegestütz an der Langhantel', 'Wadenheben einbeinig auf der Hantelscheibe', 'Copenhagen Plank an der Bank', 'Seitheben mit Kettlebells', 'Schulterdrücken einarmig mit Kettlebell', 'Kniebeuge mit Kettlebell vor der Brust', 'Standwaage mit Kettlebell', 'Kreuzheben mit Kettlebell', 'Kettlebell-Swing', 'Koffertragen mit Kettlebell', 'Ausfallschritt rückwärts mit Kettlebell', 'Halo mit Kettlebell', 'Stehen auf dem Balance Board', 'Rotationswurf mit dem Medizinball', 'TRX-Ausfallschritt rückwärts', 'TRX-Y-Heben', 'Ball vorrollen im Fersensitz', 'Pezziball an der Wand hochrollen', 'Bauchlage über dem Pezziball: Y, T, W', 'Liegestütz mit Füßen auf dem Pezziball', 'Rollout im Kniestand über dem Pezziball',
+    'Beinstrecker beidbeinig', 'Beinstrecker einbeinig', 'Beinstrecker 90–45°', 'Beinstrecker exzentrisch', 'Beinstrecker langsam und schwer', 'Rudern breit am Upper Back', 'Latzug', 'Latzug: Schulterblätter nach unten', 'M3i Rad, nur Beine', 'M3i Rad mit Armen', 'M5i Strider mit Armen'];
   /* Loops (Widerstandsbänder) als Hilfe, z. B. bei Klimmzügen; pro Satz wählbar */
   var BANDS = [['gelb','Gelb','#EAB308'],['rot','Rot','#DC2626'],['schwarz','Schwarz','#05070D'],['lila','Lila','#8B5CF6'],['gruen','Grün','#22C55E'],['blau','Blau','#3B82F6']];
   var BAND_LBL = {}; BANDS.forEach(function(b){ BAND_LBL[b[0]] = b[1]; });
@@ -3121,6 +3122,8 @@ body.stacked #tab-kraft { padding-block: 0; }
     hams:'Oberschenkel hinten', adductors:'Adduktoren', calves:'Waden'};
   /* [Namensmuster, Hauptmuskeln, Hilfsmuskeln]; die erste passende Zeile gilt */
   var RULES = [
+    [/\bm3i\b|\bm5i\b|strider/, ['quads','glutes'], ['hams','calves']],
+    [/latzug/, ['lats'], ['biceps','traps','delt_r']],
     [/copenhagen/, ['adductors'], ['obliques']],
     [/pallof/, ['obliques','abs'], []],
     [/koffertrag|suitcase/, ['obliques'], ['forearms','traps']],
